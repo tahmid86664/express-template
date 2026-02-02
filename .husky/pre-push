@@ -1,0 +1,24 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🚀 Running pre-push checks..."
+
+# Run TypeScript type checking
+echo "🔍 Running TypeScript compiler..."
+pnpm build
+
+if [ $? -ne 0 ]; then
+  echo "❌ TypeScript compilation failed. Please fix the errors before pushing."
+  exit 1
+fi
+
+# Run linting
+echo "📝 Running ESLint..."
+pnpm lint
+
+if [ $? -ne 0 ]; then
+  echo "❌ ESLint found errors. Please fix them before pushing."
+  exit 1
+fi
+
+echo "✅ Pre-push checks passed!"
